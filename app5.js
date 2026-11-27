@@ -88,18 +88,24 @@ app.get("/keiyo", (req, res) => {
     res.render('db2', { data: station });
 });
 
+<<<<<<< HEAD
 // 一覧
+=======
+>>>>>>> b1cbeffc645010fafdb7d742d5dfba851c4604e8
 app.get("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('keiyo2', {data: station2} );
 });
 
+<<<<<<< HEAD
 // Create
 app.get("/keiyo2/create", (req, res) => {
   res.redirect('/public/keiyo2_new.html');
 });
 
 // Read
+=======
+>>>>>>> b1cbeffc645010fafdb7d742d5dfba851c4604e8
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
@@ -107,6 +113,7 @@ app.get("/keiyo2/:number", (req, res) => {
   res.render('keiyo2_detail', {data: detail} );
 });
 
+<<<<<<< HEAD
 // Delete
 app.get("/keiyo2/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
@@ -150,5 +157,7 @@ app.post("/keiyo2/update/:number", (req, res) => {
   console.log( station2 );
   res.redirect('/keiyo2' );
 });
+=======
+>>>>>>> b1cbeffc645010fafdb7d742d5dfba851c4604e8
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
