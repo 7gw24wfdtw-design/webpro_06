@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/style.css">
+  <title><%= heading %></title>
+</head>
+<body>
+  <h1><%= heading %></h1>
+  <form method="post" action="<%= action %>">
+    <label>タイトル <input name="title" value="<%= item.title || '' %>" required></label>
+    <label>作者 <input name="author" value="<%= item.author || '' %>" required></label>
+    <label>掲載誌 <input name="magazine" value="<%= item.magazine || '' %>" required></label>
+    <label>巻数 <input name="volumes" type="number" min="1" value="<%= item.volumes || '' %>" required></label>
+    <button>保存する</button>
+  </form>
+  <p><a href="/manga">一覧に戻る</a></p>
+</body>
+</html>

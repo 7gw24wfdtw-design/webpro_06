@@ -152,5 +152,194 @@ app.post("/keiyo2/update/:number", (req, res) => {
   res.redirect('/keiyo2' );
 });
 
+//===== 漫画
+let manga = [
+  { id: 1, title: "ドラゴンボール", author: "鳥山明", magazine: "週刊少年ジャンプ", volumes: 42 },
+  { id: 2, title: "SLAM DUNK", author: "井上雄彦", magazine: "週刊少年ジャンプ", volumes: 31 },
+  { id: 3, title: "鋼の錬金術師", author: "荒川弘", magazine: "月刊少年ガンガン", volumes: 27 },
+];
+let nextMangaId = 4;
+
+const findManga = (req) => manga.find((m) => m.id === Number(req.params.id));
+const readForm = (body) => ({
+  title: (body.title || "").trim(),
+  author: (body.author || "").trim(),
+  magazine: (body.magazine || "").trim(),
+  volumes: Number(body.volumes),
+});
+const isValid = (m) => m.title && m.author && m.magazine && Number.isInteger(m.volumes) && m.volumes > 0;
+
+// 一覧
+app.get("/manga", (req, res) => res.render("manga/list", { manga }));
+
+// 追加画面
+app.get("/manga/new", (req, res) =>
+  res.render("manga/form", { heading: "漫画の追加", action: "/manga", item: {} }));
+
+// 追加
+app.post("/manga", (req, res) => {
+  const data = readForm(req.body);
+  if (!isValid(data)) return res.status(400).send("すべての項目を正しく入力してください");
+  manga.push({ id: nextMangaId++, ...data });
+  res.redirect("/manga");
+});
+
+// 詳細
+app.get("/manga/:id", (req, res) => {
+  const item = findManga(req);
+  if (!item) return res.status(404).send("データがありません");
+  res.render("manga/detail", { item });
+});
+
+// 編集画面
+app.get("/manga/:id/edit", (req, res) => {
+  const item = findManga(req);
+  if (!item) return res.status(404).send("データがありません");
+  res.render("manga/form", { heading: "漫画の編集", action: `/manga/${item.id}/update`, item });
+});
+
+// 変更
+app.post("/manga/:id/update", (req, res) => {
+  const item = findManga(req);
+  if (!item) return res.status(404).send("データがありません");
+  const data = readForm(req.body);
+  if (!isValid(data)) return res.status(400).send("すべての項目を正しく入力してください");
+  Object.assign(item, data);
+  res.redirect(`/manga/${item.id}`);
+});
+
+// 削除
+app.post("/manga/:id/delete", (req, res) => {
+  manga = manga.filter((m) => m.id !== Number(req.params.id));
+  res.redirect("/manga");
+});
+
+app.get("/", (req, res) => res.redirect("/manga"));
+
+// ===== マクドナルドのメニュー
+let menus = [
+  { id: 1, name: "ハンバーガー", category: "バーガー", price: 190, calories: 260 },
+  { id: 2, name: "ビッグマック", category: "バーガー", price: 480, calories: 525 },
+  { id: 3, name: "マックフライポテト(M)", category: "サイド", price: 330, calories: 410 },
+];
+let nextMenuId = 4;
+
+const findMenu = (req) => menus.find((m) => m.id === Number(req.params.id));
+const readMenu = (body) => ({
+  name: (body.name || "").trim(),
+  category: (body.category || "").trim(),
+  price: Number(body.price),
+  calories: Number(body.calories),
+});
+const isValidMenu = (m) => m.name && m.category &&
+  Number.isInteger(m.price) && m.price >= 0 &&
+  Number.isInteger(m.calories) && m.calories >= 0;
+
+// 一覧
+app.get("/menus", (req, res) => res.render("menus/menuslist", { menus }));
+
+// 追加画面(/menus/:id より先に書く)
+app.get("/menus/new", (req, res) =>
+  res.render("menus/menusform", { heading: "メニューの追加", action: "/menus", item: {} }));
+
+// 追加
+app.post("/menus", express.urlencoded({ extended: false }), (req, res) => {
+  const data = readMenu(req.body);
+  if (!isValidMenu(data)) return res.status(400).send("すべての項目を正しく入力してください");
+  menus.push({ id: nextMenuId++, ...data });
+  res.redirect("/menus");
+});
+
+// 詳細
+app.get("/menus/:id", (req, res) => {
+  const item = findMenu(req);
+  if (!item) return res.status(404).send("データがありません");
+  res.render("menus/menusdetail", { item });
+});
+
+// 編集画面
+app.get("/menus/:id/edit", (req, res) => {
+  const item = findMenu(req);
+  if (!item) return res.status(404).send("データがありません");
+  res.render("menus/menusform", { heading: "メニューの編集", action: `/menus/${item.id}/update`, item });
+});
+
+// 変更
+app.post("/menus/:id/update", express.urlencoded({ extended: false }), (req, res) => {
+  const item = findMenu(req);
+  if (!item) return res.status(404).send("データがありません");
+  const data = readMenu(req.body);
+  if (!isValidMenu(data)) return res.status(400).send("すべての項目を正しく入力してください");
+  Object.assign(item, data);
+  res.redirect(`/menus/${item.id}`);
+});
+
+// 削除
+app.post("/menus/:id/delete", (req, res) => {
+  menus = menus.filter((m) => m.id !== Number(req.params.id));
+  res.redirect("/menus");
+});
+
+// ===== 格闘技 =====
+let martialarts = [
+  { id: 1, name: "柔道", country: "日本", technique: "投げ技・固め技", olympic: "あり" },
+  { id: 2, name: "テコンドー", country: "韓国", technique: "蹴り技", olympic: "あり" },
+  { id: 3, name: "空手", country: "日本", technique: "突き・蹴り", olympic: "なし" },
+];
+let nextMartialartId = 4;
+
+const findMartialart = (req) => martialarts.find((m) => m.id === Number(req.params.id));
+const readMartialart = (body) => ({
+  name: (body.name || "").trim(),
+  country: (body.country || "").trim(),
+  technique: (body.technique || "").trim(),
+  olympic: body.olympic === "あり" ? "あり" : "なし",
+});
+const isValidMartialart = (m) => m.name && m.country && m.technique;
+
+// 一覧
+app.get("/martialarts", (req, res) => res.render("martialarts/martialartslist", { martialarts }));
+
+// 追加画面(/martialarts/:id より先に書く)
+app.get("/martialarts/new", (req, res) =>
+  res.render("martialarts/martialartsform", { heading: "格闘技の追加", action: "/martialarts", item: {} }));
+
+// 追加
+app.post("/martialarts", express.urlencoded({ extended: false }), (req, res) => {
+  const data = readMartialart(req.body);
+  if (!isValidMartialart(data)) return res.status(400).send("すべての項目を入力してください");
+  martialarts.push({ id: nextMartialartId++, ...data });
+  res.redirect("/martialarts");
+});
+
+// 詳細
+app.get("/martialarts/:id", (req, res) => {
+  const item = findMartialart(req);
+  if (!item) return res.status(404).send("データがありません");
+  res.render("martialarts/martialartsdetail", { item });
+});
+
+// 編集画面
+app.get("/martialarts/:id/edit", (req, res) => {
+  const item = findMartialart(req);
+  if (!item) return res.status(404).send("データがありません");
+  res.render("martialarts/martialartsform", { heading: "格闘技の編集", action: `/martialarts/${item.id}/update`, item });
+});
+
+// 変更
+app.post("/martialarts/:id/update", express.urlencoded({ extended: false }), (req, res) => {
+  const item = findMartialart(req);
+  if (!item) return res.status(404).send("データがありません");
+  const data = readMartialart(req.body);
+  if (!isValidMartialart(data)) return res.status(400).send("すべての項目を入力してください");
+  Object.assign(item, data);
+  res.redirect(`/martialarts/${item.id}`);
+});
+
+// 削除
+app.post("/martialarts/:id/delete", (req, res) => {
+  martialarts = martialarts.filter((m) => m.id !== Number(req.params.id));
+  res.redirect("/martialarts");
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

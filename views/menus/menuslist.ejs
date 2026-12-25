@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>メニュー一覧</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <h1>メニュー一覧</h1>
+  <p><a href="/menus/new">メニューを追加する</a></p>
+  <table border="1">
+    <tr><th>商品名</th><th>価格</th></tr>
+    <% menus.forEach((m) => { %>
+      <tr><td><a href="/menus/<%= m.id %>"><%= m.name %></a></td><td><%= m.price %>円</td></tr>
+    <% }) %>
+  </table>
+</body>
+</html>

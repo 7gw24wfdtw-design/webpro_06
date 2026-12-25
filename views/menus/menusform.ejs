@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= heading %></title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <h1><%= heading %></h1>
+  <form method="post" action="<%= action %>">
+    <p><label>商品名 <input name="name" value="<%= item.name || '' %>" required></label></p>
+    <p><label>分類 <input name="category" value="<%= item.category || '' %>" required></label></p>
+    <p><label>価格(円) <input name="price" type="number" min="0" value="<%= item.price ?? '' %>" required></label></p>
+    <p><label>カロリー(kcal) <input name="calories" type="number" min="0" value="<%= item.calories ?? '' %>" required></label></p>
+    <button>保存する</button>
+  </form>
+  <p><a href="/menus">一覧に戻る</a></p>
+</body>
+</html>

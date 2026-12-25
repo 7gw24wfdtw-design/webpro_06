@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= item.name %></title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <h1><%= item.name %></h1>
+  <table border="1">
+    <tr><th>発祥国</th><td><%= item.country %></td></tr>
+    <tr><th>主な技</th><td><%= item.technique %></td></tr>
+    <tr><th>五輪の継続的な実施競技</th><td><%= item.olympic %></td></tr>
+  </table>
+  <p><a href="/martialarts/<%= item.id %>/edit">編集する</a></p>
+  <form method="post" action="/martialarts/<%= item.id %>/delete" onsubmit="return confirm('削除しますか?')">
+    <button>削除する</button>
+  </form>
+  <p><a href="/martialarts">一覧に戻る</a></p>
+</body>
+</html>

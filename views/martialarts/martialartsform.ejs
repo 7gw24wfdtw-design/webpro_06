@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= heading %></title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <h1><%= heading %></h1>
+  <form method="post" action="<%= action %>">
+    <p><label>競技名 <input name="name" value="<%= item.name || '' %>" required></label></p>
+    <p><label>発祥国 <input name="country" value="<%= item.country || '' %>" required></label></p>
+    <p><label>主な技 <input name="technique" value="<%= item.technique || '' %>" required></label></p>
+    <p><label>五輪の継続的な実施競技
+      <select name="olympic">
+        <option <%= item.olympic === 'あり' ? 'selected' : '' %>>あり</option>
+        <option <%= item.olympic === 'なし' ? 'selected' : '' %>>なし</option>
+      </select>
+    </label></p>
+    <button>保存する</button>
+  </form>
+  <p><a href="/martialarts">一覧に戻る</a></p>
+</body>
+</html>

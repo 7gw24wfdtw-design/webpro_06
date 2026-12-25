@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/style.css">
+  <title><%= item.title %></title>
+</head>
+<body>
+  <h1><%= item.title %></h1>
+  <table>
+    <tr><th>作者</th><td><%= item.author %></td></tr>
+    <tr><th>掲載誌</th><td><%= item.magazine %></td></tr>
+    <tr><th>巻数</th><td><%= item.volumes %>巻</td></tr>
+  </table>
+  <p><a href="/manga/<%= item.id %>/edit">編集する</a></p>
+  <form method="post" action="/manga/<%= item.id %>/delete" onsubmit="return confirm('削除しますか?')">
+    <button>削除する</button>
+  </form>
+  <p><a href="/manga">一覧に戻る</a></p>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>格闘技一覧</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <h1>格闘技一覧</h1>
+  <p><a href="/martialarts/new">格闘技を追加する</a></p>
+  <table border="1">
+    <tr><th>競技名</th><th>発祥国</th></tr>
+    <% martialarts.forEach((m) => { %>
+      <tr><td><a href="/martialarts/<%= m.id %>"><%= m.name %></a></td><td><%= m.country %></td></tr>
+    <% }) %>
+  </table>
+</body>
+</html>
